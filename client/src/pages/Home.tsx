@@ -65,6 +65,8 @@ const projects = [
   },
 ];
 
+const assetPath = (name: string) => `${import.meta.env.BASE_URL}assets/${name}`;
+
 const skills = ["Python", "Linux", "Bash", "Nmap", "REST APIs", "Git & GitHub", "OWASP Top 10", "Networking"];
 
 const certifications = [
@@ -100,7 +102,7 @@ export default function Home() {
       <div className="grain" aria-hidden="true" />
       <header className="topbar">
         <button className="brand-lockup" onClick={() => goTo("top")} aria-label="Back to top">
-          <span className="brand-mark" aria-hidden="true"><img src="/manus-storage/st-signal-mark_bf9cd0a3.png" alt="" /><span /><span /></span>
+          <span className="brand-mark" aria-hidden="true"><img src={assetPath("st-signal-mark.png")} alt="" /><span /><span /></span>
           <span className="brand-word">SOURAV <em>TORade</em></span>
         </button>
         <nav className={menuOpen ? "main-nav is-open" : "main-nav"} aria-label="Primary navigation">
@@ -139,7 +141,7 @@ export default function Home() {
           </div>
           <div className="hero-art-wrap">
             <div className="hero-art-label label-top">THREAT SURFACE / 001</div>
-            <img className="hero-art" src="/manus-storage/signal-shield-hero_cb04dad9.png" alt="Abstract network threat surface with signal paths" />
+            <img className="hero-art" src={assetPath("signal-shield-hero.png")} alt="Abstract network threat surface with signal paths" />
             <div className="hero-art-overlay"><span className="mono">STATUS</span><strong>Learning in public</strong><span className="signal-bar"><i /><i /><i /><i /><i /></span></div>
             <div className="hero-art-label label-bottom">PUNE, IN // 18.52°N 73.85°E</div>
           </div>
