@@ -67,12 +67,18 @@ const projects = [
 
 const skills = ["Python", "Linux", "Bash", "Nmap", "REST APIs", "Git & GitHub", "OWASP Top 10", "Networking"];
 
+const certifications = [
+  ["01", "Python Essentials 1", "Aug 18, 2026"], ["02", "Data Analytics Essentials", "Aug 17, 2026"], ["03", "Cyber Threat Management", "Aug 06, 2026"],
+  ["04", "Ethical Hacker", "Aug 06, 2026"], ["05", "Junior Cybersecurity Analyst Career Path", "Aug 06, 2026"], ["06", "Network Defense", "Aug 06, 2026"],
+  ["07", "Endpoint Security", "Aug 04, 2026"], ["08", "Networking Basics", "Aug 04, 2026"], ["09", "Networking Devices & Initial Configuration", "Aug 04, 2026"],
+];
+
 export default function Home() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState("top");
 
   useEffect(() => {
-    const sections = ["top", "work", "about", "contact"];
+    const sections = ["top", "work", "about", "certifications", "contact"];
     const onScroll = () => {
       const current = sections.find((section) => {
         const element = document.getElementById(section);
@@ -99,7 +105,7 @@ export default function Home() {
         </button>
         <nav className={menuOpen ? "main-nav is-open" : "main-nav"} aria-label="Primary navigation">
           <button className={activeSection === "work" ? "active" : ""} onClick={() => goTo("work")}>Selected work</button>
-          <button className={activeSection === "about" ? "active" : ""} onClick={() => goTo("about")}>About</button>
+          <button className={activeSection === "about" ? "active" : ""} onClick={() => goTo("about")}>About</button><button className={activeSection === "certifications" ? "active" : ""} onClick={() => goTo("certifications")}>Credentials</button>
           <button className={activeSection === "contact" ? "active" : ""} onClick={() => goTo("contact")}>Contact</button>
           <a className="nav-github" href="https://github.com/xouravtorade" target="_blank" rel="noreferrer"><Github size={15} /> GitHub</a>
         </nav>
@@ -114,8 +120,8 @@ export default function Home() {
         <div className="rail-index">
           <span className={activeSection === "top" ? "selected" : ""}>00</span>
           <span className={activeSection === "work" ? "selected" : ""}>01</span>
-          <span className={activeSection === "about" ? "selected" : ""}>02</span>
-          <span className={activeSection === "contact" ? "selected" : ""}>03</span>
+          <span className={activeSection === "about" ? "selected" : ""}>02</span><span className={activeSection === "certifications" ? "selected" : ""}>03</span>
+          <span className={activeSection === "contact" ? "selected" : ""}>04</span>
         </div>
       </aside>
 
@@ -152,9 +158,9 @@ export default function Home() {
           <div className="about-copy"><p className="eyebrow">02 / Working method</p><h2>Observe.<br />Build.<br /><i>Explain.</i></h2><p>I am building a foundation for a career in cybersecurity by turning concepts into small, inspectable tools. That means learning the protocol, writing the check, and documenting what the result actually tells us.</p><p>My current direction is SOC analysis: understanding signals, separating noise from risk, and communicating findings without hiding behind jargon.</p><div className="method-list"><div><span>01</span><strong>Curiosity</strong><small>Start with the question behind the vulnerability.</small></div><div><span>02</span><strong>Discipline</strong><small>Keep the scope authorized, repeatable and documented.</small></div><div><span>03</span><strong>Clarity</strong><small>Make the result useful to the next person reading it.</small></div></div></div>
         </section>
 
-        <section className="skills-section section-pad"><div className="skills-intro"><p className="eyebrow">Toolbox / Current stack</p><h2>Built for the<br /><i>next signal.</i></h2><p>Growing a practical toolkit across offensive testing, Linux workflows and the fundamentals of defensive operations.</p></div><div className="skill-panel"><div className="skill-panel-head"><Terminal size={19} /><span>capabilities.txt</span><span className="panel-status"><Check size={13} /> active</span></div><div className="skill-list">{skills.map((skill) => <span key={skill}>{skill}</span>)}</div><div className="skill-art" aria-hidden="true"><div className="radar-orbit orbit-one" /><div className="radar-orbit orbit-two" /><div className="radar-sweep" /><div className="radar-node node-one" /><div className="radar-node node-two" /><div className="radar-node node-three" /></div></div></section>
+        <section className="certifications-section section-pad" id="certifications"><div className="certifications-heading"><div><p className="eyebrow">03 / Verified credentials</p><h2>Proof of<br /><i>practice.</i></h2></div><div className="credly-note"><span className="credential-stamp">CISCO<br />BADGES</span><p>Completed training and badges tracked publicly through Credly.</p><a href="https://www.credly.com/users/sourav-sanjay-torade" target="_blank" rel="noreferrer">Open badge wallet <ArrowUpRight size={15} /></a></div></div><div className="cert-list">{certifications.map(([id, name, date]) => <a className="cert-row" href="https://www.credly.com/users/sourav-sanjay-torade" target="_blank" rel="noreferrer" key={id}><span className="cert-id">{id}</span><span className="cert-name">{name}</span><span className="cert-issuer">Cisco</span><span className="cert-date">Issued {date}</span><ArrowUpRight size={16} /></a>)}</div><p className="cert-footnote">Verification profile: <a href="https://www.credly.com/users/sourav-sanjay-torade" target="_blank" rel="noreferrer">credly.com/users/sourav-sanjay-torade</a></p></section><section className="skills-section section-pad"><div className="skills-intro"><p className="eyebrow">Toolbox / Current stack</p><h2>Built for the<br /><i>next signal.</i></h2><p>Growing a practical toolkit across offensive testing, Linux workflows and the fundamentals of defensive operations.</p></div><div className="skill-panel"><div className="skill-panel-head"><Terminal size={19} /><span>capabilities.txt</span><span className="panel-status"><Check size={13} /> active</span></div><div className="skill-list">{skills.map((skill) => <span key={skill}>{skill}</span>)}</div><div className="skill-art" aria-hidden="true"><div className="radar-orbit orbit-one" /><div className="radar-orbit orbit-two" /><div className="radar-sweep" /><div className="radar-node node-one" /><div className="radar-node node-two" /><div className="radar-node node-three" /></div></div></section>
 
-        <section className="contact-section section-pad" id="contact"><div className="contact-signal" aria-hidden="true" /><div className="contact-stamp"><ShieldCheck size={32} /><span>OPEN<br />CHANNEL</span></div><div><p className="eyebrow">03 / Connect</p><h2>Let’s make the<br /><i>next test useful.</i></h2><p className="contact-copy">Looking for an internship, a thoughtful security conversation, or a reason to build something that teaches us both more.</p><div className="contact-actions"><a className="button button-mint" href="mailto:sourav.torade@gmail.com"><Mail size={17} /> Send an email</a><a className="button button-ghost" href="https://www.linkedin.com" target="_blank" rel="noreferrer"><Linkedin size={17} /> LinkedIn</a></div></div></section>
+        <section className="contact-section section-pad" id="contact"><div className="contact-signal" aria-hidden="true" /><div className="contact-stamp"><ShieldCheck size={32} /><span>OPEN<br />CHANNEL</span></div><div><p className="eyebrow">04 / Connect</p><h2>Let’s make the<br /><i>next test useful.</i></h2><p className="contact-copy">Looking for an internship, a thoughtful security conversation, or a reason to build something that teaches us both more.</p><div className="contact-actions"><a className="button button-mint" href="mailto:sourav.torade@gmail.com"><Mail size={17} /> Send an email</a><a className="button button-ghost" href="https://www.linkedin.com" target="_blank" rel="noreferrer"><Linkedin size={17} /> LinkedIn</a></div></div></section>
       </main>
 
       <footer className="footer"><span>© 2026 Sourav Torade</span><span>Built responsibly / <a href="https://github.com/xouravtorade" target="_blank" rel="noreferrer">GitHub</a></span><span className="footer-mark">ST//</span></footer>
